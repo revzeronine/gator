@@ -1,5 +1,5 @@
 import { setUser } from "@app/config";
-import { createUser, selectUser } from "@app/db/queries/users";
+import { createUser, getUser } from "@app/db/queries/users";
 
 export async function handlerRegister(cmdName: string, ...args: string[]): Promise<void>
 {
@@ -7,7 +7,7 @@ export async function handlerRegister(cmdName: string, ...args: string[]): Promi
         throw new Error(`no <username> was provided`);
 
     const userName: string = args[0];
-    const foundUser = await selectUser(userName);
+    const foundUser = await getUser(userName);
     if (foundUser !== undefined)
         throw new Error(`${userName} already exists`);
 

@@ -1,5 +1,5 @@
 import { setUser } from "@app/config";
-import { selectUser } from "@app/db/queries/users";
+import { getUser } from "@app/db/queries/users";
 
 export async function handlerLogin(cmdName: string, ...args: string[]): Promise<void>
 {
@@ -7,7 +7,7 @@ export async function handlerLogin(cmdName: string, ...args: string[]): Promise<
         throw new Error(`no <username> was provided`);
 
     const user: string = args[0];
-    const foundUser = await selectUser(user);
+    const foundUser = await getUser(user);
     if (foundUser === undefined)
         throw new Error(`${user} does not exist`);
 

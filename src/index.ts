@@ -2,6 +2,7 @@ import { type CommandRegistry, registerCommand, runCommand } from "@app/commands
 
 import { handlerLogin } from "@app/handlers/handler_login";
 import { handlerRegister } from "@app/handlers/handler_register";
+import { handlerReset } from "./handlers/handler_reset";
 
 async function main() {
     const args = process.argv.slice(2);
@@ -16,6 +17,7 @@ async function main() {
     const registry: CommandRegistry = {};
     registerCommand(registry, "login", handlerLogin);
     registerCommand(registry, "register", handlerRegister);
+    registerCommand(registry, "reset", handlerReset);
 
     try {
         await runCommand(registry, command, ...command_args);
