@@ -8,6 +8,13 @@
       "when": 1776959882447,
       "tag": "0000_strong_magik",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1776975068511,
+      "tag": "0001_windy_gorilla_man",
+      "breakpoints": true
     }
   ]
 }

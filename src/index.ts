@@ -5,6 +5,7 @@ import { handlerRegister } from "@app/handlers/handler_register";
 import { handlerReset } from "./handlers/handler_reset";
 import { handlerUsers } from "./handlers/handler_users";
 import { handlerAgg } from "./handlers/handler_agg";
+import { handlerAddFeed } from "./handlers/handler_addfeed";
 
 async function main() {
     const args = process.argv.slice(2);
@@ -22,6 +23,7 @@ async function main() {
     registerCommand(registry, "reset", handlerReset);
     registerCommand(registry, "users", handlerUsers);
     registerCommand(registry, "agg", handlerAgg);
+    registerCommand(registry, "addfeed", handlerAddFeed);
 
     try {
         await runCommand(registry, command, ...command_args);
