@@ -1,8 +1,32 @@
-import { readConfig, setUser } from "./config";
+import { type CommandRegistry, registerCommand, runCommand } from "@app/commands";
+import { handlerLogin } from "@app/handlers/handler_login";
 
 function main() {
-  setUser("Lane");
-  console.log(readConfig());
+    const args = process.argv.slice(2);
+    if (args.length === 0) {
+        console.error("Not enough arguments were provided");
+        process.exit(1);
+    }
+
+    const command = args[0];
+    const command_args = args.slice(1);
+
+    const registry: CommandRegistry = {};
+    registerCommand(registry, "login", handlerLogin);
+
+    try {
+        runCommand(registry, command, ...command_args);
+    }
+    catch (err) {
+        const message: string = `Error while trying to run ${command}:`;
+        if (err instanceof Error) {
+            console.error(`${message} ${err.message}`);
+        }
+        else {
+            console.error(`${message} ${err}`);
+        }
+        process.exit(1);
+    }
 }
 
 main();
