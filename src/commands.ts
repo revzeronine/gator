@@ -1,4 +1,4 @@
-export type CommandHandler = (cmdName: string, ...args: string[]) => void;
+export type CommandHandler = (cmdName: string, ...args: string[]) => Promise<void>;
 
 export type CommandRegistry = Record<string, CommandHandler>;
 
@@ -7,12 +7,12 @@ export function registerCommand(registry: CommandRegistry, cmdName: string, hand
     registry[cmdName] = handler;
 }
 
-export function runCommand(registry: CommandRegistry, cmdName: string, ...args: string[]): void
+export async function runCommand(registry: CommandRegistry, cmdName: string, ...args: string[]): Promise<void>
 {
     const handler = registry[cmdName];
 
     if (handler === undefined)
         throw new Error(`Unknown command: ${cmdName}`);
 
-    handler(cmdName, ...args);
+    await handler(cmdName, ...args);
 }

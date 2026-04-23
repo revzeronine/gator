@@ -1,7 +1,9 @@
 import { type CommandRegistry, registerCommand, runCommand } from "@app/commands";
-import { handlerLogin } from "@app/handlers/handler_login";
 
-function main() {
+import { handlerLogin } from "@app/handlers/handler_login";
+import { handlerRegister } from "@app/handlers/handler_register";
+
+async function main() {
     const args = process.argv.slice(2);
     if (args.length === 0) {
         console.error("Not enough arguments were provided");
@@ -13,9 +15,10 @@ function main() {
 
     const registry: CommandRegistry = {};
     registerCommand(registry, "login", handlerLogin);
+    registerCommand(registry, "register", handlerRegister);
 
     try {
-        runCommand(registry, command, ...command_args);
+        await runCommand(registry, command, ...command_args);
     }
     catch (err) {
         const message: string = `Error while trying to run ${command}:`;
@@ -27,6 +30,8 @@ function main() {
         }
         process.exit(1);
     }
+
+    process.exit(0);
 }
 
 main();
