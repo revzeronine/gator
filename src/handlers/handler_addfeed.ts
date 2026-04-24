@@ -1,4 +1,5 @@
 import { readConfig } from "@app/config";
+import { createFeedFollow } from "@app/db/queries/feed_follow";
 import { createFeed } from "@app/db/queries/feeds";
 import { getUser } from "@app/db/queries/users";
 import { type User, type Feed } from "@app/db/schema";
@@ -20,6 +21,10 @@ export async function handlerAddFeed(cmdName: string, ...args: string[]): Promis
     const feed = await createFeed(feedName, feedUrl, user.id);
     if (feed === undefined)
         throw new Error("Could not add feed");
+
+    const feed_follow = await createFeedFollow(user.id, feed.id);
+    if (feed_follow === undefined)
+        throw new Error("Could not set user to follow feed");
 
     printFeed(user, feed);
 }

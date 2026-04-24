@@ -12,6 +12,9 @@ export async function handlerFollow(cmdName: string, ...args: string[]): Promise
     const config = readConfig();
 
     const user = await getUser(config.currentUserName);
+    if (user === undefined)
+        throw new Error(`User ${config.currentUserName} not found`)
+
     const feed = await getFeed(url);
 
     if (user !== undefined && feed !== undefined) {
