@@ -9,3 +9,9 @@ export async function createFeed(name: string, url: string, user_id: string)
                     .at(0);
     return result;
 }
+
+export async function getFeeds()
+{
+    const result = await db.select().from(feeds);
+    return result;
+}

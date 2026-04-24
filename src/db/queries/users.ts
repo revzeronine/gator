@@ -20,10 +20,20 @@ export async function getUser(name: string)
     return result;
 }
 
-export async function getUsers()
+export async function getUserById(uuid: string)
 {
     const result = (await db.select()
-                            .from(users));
+                           .from(users)
+                           .where(eq(users.id, uuid)))
+                   .at(0);
+    return result;
+    
+}
+
+
+export async function getUsers()
+{
+    const result = await db.select().from(users);
     return result;
 }
 
