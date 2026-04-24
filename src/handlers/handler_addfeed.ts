@@ -1,19 +1,11 @@
-import { readConfig } from "@app/config";
 import { createFeedFollow } from "@app/db/queries/feed_follow";
 import { createFeed } from "@app/db/queries/feeds";
-import { getUser } from "@app/db/queries/users";
 import { type User, type Feed } from "@app/db/schema";
 
-export async function handlerAddFeed(cmdName: string, ...args: string[]): Promise<void>
+export async function handlerAddFeed(cmdName: string, user: User, ...args: string[]): Promise<void>
 {
     if (args.length !== 2)
         throw new Error(`usage: ${cmdName} <name> <url>`);
-
-    const config = readConfig();
-    const user = await getUser(config.currentUserName);
-    
-    if (user === undefined)
-        throw new Error("Please login with a user!");
 
     const feedName = args[0];
     const feedUrl = args[1];

@@ -1,20 +1,15 @@
-import { readConfig } from "@app/config";
 import { getFeedFollowsForUser } from "@app/db/queries/feed_follow";
-import { getUser } from "@app/db/queries/users";
+import { User } from "@app/db/schema";
 
-export async function handlerFollowing(cmdName: string, ...args: string[]) 
+export async function handlerFollowing(cmdName: string, user: User, ...args: string[]) 
 {
-    const config = readConfig();
-    const user = await getUser(config.currentUserName);
-
-    if (user !== undefined) {
-        const feed_follows = await getFeedFollowsForUser(user.id);
+    const feed_follows = await getFeedFollowsForUser(user.id);
+    if (feed_follows.length === 0) {
+        console.log(`${user.name} does not follow any feeds`);
+    }
+    else {
         for (const feed_follow of feed_follows) {
             console.log(`- ${feed_follow.feedName}`);
         }
-
-        return;
     }
-
-    throw new Error("User does not exist");
 }

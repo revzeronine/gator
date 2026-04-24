@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
-import { db } from "..";
-import { users } from "../schema";
+import { db } from "@app/db";
+import { User, users } from "@app/db/schema";
 
 export async function createUser(name: string) 
 {
@@ -11,7 +11,7 @@ export async function createUser(name: string)
     return result;
 }
 
-export async function getUser(name: string)
+export async function getUser(name: string): Promise<User | undefined>
 {
     const result = (await db.select()
                             .from(users)

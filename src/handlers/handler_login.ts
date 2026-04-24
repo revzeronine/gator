@@ -6,11 +6,12 @@ export async function handlerLogin(cmdName: string, ...args: string[]): Promise<
     if (args.length !== 1)
         throw new Error(`no <username> was provided`);
 
-    const user: string = args[0];
-    const foundUser = await getUser(user);
-    if (foundUser === undefined)
-        throw new Error(`${user} does not exist`);
+    const userName: string = args[0];
 
-    setUser(user);
-    console.log(`User ${user} has been set!`);
+    const foundUser = await getUser(userName);
+    if (foundUser === undefined)
+        throw new Error(`${userName} does not exist`);
+
+    setUser(userName);
+    console.log(`User ${userName} has been set!`);
 }

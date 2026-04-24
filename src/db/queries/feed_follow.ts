@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
-import { db } from "..";
-import { feed_follows, feeds, users } from "../schema";
+
+import { db } from "@app/db";
+import { feed_follows, feeds, users } from "@app/db/schema";
 
 export async function createFeedFollow(user_id: string, feed_id: string) 
 {
