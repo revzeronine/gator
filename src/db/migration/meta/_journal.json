@@ -29,6 +29,13 @@
       "when": 1777042441486,
       "tag": "0003_vengeful_selene",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1777306639053,
+      "tag": "0004_rainy_raider",
+      "breakpoints": true
     }
   ]
 }

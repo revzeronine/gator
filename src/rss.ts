@@ -70,9 +70,9 @@ export async function fetchFeed(feedUrl: string): Promise<RSSFeed>
 
     const feed: RSSFeed = {
         channel: {
-            title: rawFeed.channel.title,
-            link: rawFeed.channel.link,
-            description: rawFeed.channel.description,
+            title: channel.title,
+            link: channel.link,
+            description: channel.description,
             item: rssItems,
         }
     };
