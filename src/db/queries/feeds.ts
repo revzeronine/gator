@@ -26,6 +26,15 @@ export async function getFeed(url: string)
     return result;
 }
 
+export async function getFeedById(id: string)
+{
+    const result = (await db.select()
+                            .from(feeds)
+                            .where(eq(feeds.id, id)))
+                .at(0);
+    return result;
+}
+
 export async function markFeedFetched(feed_id: string)
 {
     const dateNow = new Date();

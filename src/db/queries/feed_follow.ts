@@ -29,6 +29,8 @@ export async function createFeedFollow(user_id: string, feed_id: string)
 export async function getFeedFollowsForUser(user_id: string)
 {
     const result = await db.select({
+        feedId: feeds.id,
+        userId: users.id,
         feedName: feeds.name,
         userName: users.name,
     }).from(feed_follows)

@@ -10,7 +10,8 @@ import { handlerFeeds } from "@app/handlers/handler_feeds";
 import { handlerFollow } from "@app/handlers/handler_follow";
 import { handlerFollowing } from "@app/handlers/handler_following";
 import { middlewareLoggedIn } from "@app/middleware";
-import { handlerUnfollow } from "./handlers/handler_unfollow";
+import { handlerUnfollow } from "@app/handlers/handler_unfollow";
+import { handlerBrowse } from "@app/handlers/handler_browse";
 
 async function main() {
     const args = process.argv.slice(2);
@@ -33,6 +34,7 @@ async function main() {
     registerCommand(registry, "follow", middlewareLoggedIn(handlerFollow));
     registerCommand(registry, "following", middlewareLoggedIn(handlerFollowing));
     registerCommand(registry, "unfollow", middlewareLoggedIn(handlerUnfollow));
+    registerCommand(registry, "browse", middlewareLoggedIn(handlerBrowse));
 
     try {
         await runCommand(registry, command, ...command_args);

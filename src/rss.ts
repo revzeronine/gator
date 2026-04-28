@@ -11,7 +11,7 @@ export type RSSChannel = {
     item: RSSItem[];
 };
 
-type RSSItem = {
+export type RSSItem = {
     title: string;
     link: string;
     description: string;

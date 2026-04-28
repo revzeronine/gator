@@ -45,3 +45,21 @@ export const feed_follows = pgTable("feed_follows", {
 }, (table) => [
     unique().on(table.user_id, table.feed_id),
 ]);
+
+export const posts = pgTable("posts", {
+    id: uuid("id").primaryKey().defaultRandom().notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+    title: text("title").notNull(),
+    url: text("url").notNull().unique(),
+    description: text("description"),
+    publishedAt: timestamp("publishedAt").notNull(),
+    feedId: uuid("feed_id")
+            .references(() => feeds.id)
+            .notNull(),
+});
+
+export type Post = typeof posts.$inferSelect;

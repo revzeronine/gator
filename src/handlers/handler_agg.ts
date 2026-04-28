@@ -1,4 +1,5 @@
 import { getNextFeedToFetch, markFeedFetched } from "@app/db/queries/feeds";
+import { createPost, getPostByUrl } from "@app/db/queries/posts";
 import { fetchFeed } from "@app/rss";
 
 export async function handlerAgg(cmdName: string, ...args: string[]): Promise<void>
@@ -40,6 +41,12 @@ export async function scrapeFeeds(): Promise<void>
         const feed = await fetchFeed(nextFeed.url);
 
         console.log(`Fetched feed ${nextFeed.name} with ${feed.channel.item.length} posts`);
+
+        for (const item of feed.channel.item) {
+            const foundPost = await getPostByUrl(item.link);
+            if (foundPost === undefined)
+                createPost(nextFeed, item);
+        }
     }
     else {
         console.log("No feeds to fetch");
